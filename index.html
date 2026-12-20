@@ -44,7 +44,7 @@
 <body>
 <div class="wrap">
   <h1>📷 دوربین و میکروفون گوشی برای ویندوز</h1>
-  <div class="sub">تصویر و صدا مستقیم به ویندوز می‌رود و جایی ذخیره نمی‌شود. هر دو روی یک وای‌فای باشند.</div>
+  <div class="sub">تصویر و صدا مستقیم به ویندوز می‌رود و جایی ذخیره نمی‌شود. وای‌فای مشترک لازم نیست؛ اینترنت گوشی هم کافی است.</div>
 
   <div id="home">
     <a class="big green" style="display:block;text-decoration:none;text-align:center" href="dl.html">⬇️ دانلود برنامهٔ ویندوز</a>
@@ -222,7 +222,13 @@ function mqttConnect(url, opts) {
 if (typeof module !== 'undefined') module.exports = { mqttConnect };
 
 const $=id=>document.getElementById(id);
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+const ICE={iceServers:[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+]};
 const TEMP_TTL=600;
 let ws=null,pc=null,room=null,role=null,kind='perm',localStream=null,facing='user';
 let speakerOn=true,micOn=true,stopReconnect=false,audioCtx=null,meterTimer=null;
@@ -369,8 +375,8 @@ function newPC(target){
       else setStatus('phoneStatus','<span class="ok">✅ تصویر و صدا دارد به ویندوز می‌رود.</span>');
     }
     if(s==='failed'){
-      if(role==='host')setStatus('hostStatus','<span class="bad">اتصال برقرار نشد.</span> هر دو روی یک وای‌فای باشند.');
-      else setStatus('phoneStatus','<span class="bad">اتصال برقرار نشد.</span> یک وای‌فای مشترک لازم است.');
+      if(role==='host')setStatus('hostStatus','<span class="bad">اتصال برقرار نشد.</span> اینترنت هر دو را چک کن و دوباره اسکن کن.');
+      else setStatus('phoneStatus','<span class="bad">اتصال برقرار نشد.</span> اینترنت گوشی را چک کن و دوباره تلاش کن.');
     }
     if(s==='disconnected'&&role==='host')
       setStatus('hostStatus','<span class="warn">ارتباط گوشی قطع شد؛ در انتظار برگشت…</span>');

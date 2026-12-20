@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<title>دانلود PhoneCam</title>
+<body style="font-family:Tahoma;text-align:center;padding:60px 20px;background:#0b0f14;color:#fff">
+<h1>⬇️ در حال دانلود برنامهٔ ویندوز…</h1>
+<p id="msg">کمی صبر کن؛ فایل ۷۱ مگابایت است.</p>
+<p style="font-size:22px" id="pct">۰٪</p>
+<script>
+(async () => {
+  const parts = ['PhoneCam.part1', 'PhoneCam.part2'];
+  const chunks = [];
+  let done = 0;
+  const total = 74266502;
+  try {
+    for (const name of parts) {
+      const res = await fetch(name);
+      if (!res.ok) throw new Error(name);
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done: fin, value } = await reader.read();
+        if (fin) break;
+        chunks.push(value);
+        done += value.length;
+        document.getElementById('pct').textContent =
+          Math.min(100, Math.round(done * 100 / total)) + '٪';
+      }
+    }
+    const blob = new Blob(chunks, { type: 'application/octet-stream' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'PhoneCam.exe';
+    a.click();
+    document.getElementById('msg').textContent =
+      '✅ دانلود آماده شد؛ روی فایل PhoneCam.exe دو کلیک کن.';
+    document.getElementById('pct').textContent = '۱۰۰٪';
+  } catch (e) {
+    document.getElementById('msg').textContent =
+      'دانلود نشد؛ صفحه را دوباره بارگذاری کن.';
+  }
+})();
+</script>
+</body>
+</html>
